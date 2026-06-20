@@ -7,7 +7,99 @@
     </head>
     <body>
         <script>
-        
+
+            //Create function to obtain CPU's choice//
+            function getComputerChoice () {
+                //Generate a random number to check against//
+
+                let number = Math.random();
+                console.log(number);
+
+                //if the number is greater than or equal to .33 AND less than .66, return "paper"//
+                if (number >= .33 && number < .66) {
+                    
+                    return "paper";
+                }
+                //If the number is less than .33, return "rock"//
+                else if (number < .33) {
+                    
+                    return "rock";
+                }
+
+                //if the number is greater than or equal to .66, return "scissors"
+                else if (number >= .66) {
+                    
+                    return "scissors";
+                }
+            }
+
+            //Create function to obtain user's choice//
+            function getHumanChoice() {
+            //prompt user for their choice//
+                let choice = prompt("Rock, Paper, or Scissors?");
+                choice = choice.toLowerCase();
+                return choice;
+            }
+
+            //Create function to play a round//
+            function playRound(humanChoice, computerChoice){
+
+                //obtain choices from user and CPU//
+                humanChoice = getHumanChoice();
+                computerChoice = getComputerChoice();
+
+                //Declare user win cases and display victory message//
+                if ((humanChoice === "rock" && computerChoice === "scissors") ||
+                    (humanChoice === "paper" && computerChoice === "rock") ||
+                    (humanChoice === "scissors" && computerChoice === "paper")
+                ) 
+                {
+                    console.log("You win! " + humanChoice + " beats " + computerChoice)
+                    return "win";
+                }
+
+                //declare user loss cases and display loss message//
+                else if ((humanChoice === "rock" && computerChoice === "paper") ||
+                         (humanChoice === "paper" && computerChoice === "scissors") ||
+                         (humanChoice === "scissors" && computerChoice === "rock")
+                )
+                {
+                    console.log("You lose! " + computerChoice + " beats " + humanChoice)
+                    return "lose";
+                }
+
+                //declare ties//
+                else {
+                    console.log("It's a tie!");
+                    return "tie";
+                }
+            }
+
+            //Create function to play 5 rounds and keep score//
+            function playGame(result) {
+
+                //create scoring variables//
+                let humanScore = 0;
+                let computerScore = 0;
+
+                //play 5 rounds, giving the player victory if playRound comes back true//
+                for (let i = 1; i <= 5; i++) {
+                    result = playRound();
+                    
+                    //updates score after each round//
+                    if (result === "win") {
+                        humanScore++;
+                    } else if (result === "lose") {
+                        computerScore++;
+                    }
+                }
+                
+                console.log("Final Score:");
+                console.log("You: " + humanScore);
+                console.log("CPU: " + computerScore);
+            }
+
+            playGame();
         </script>
     </body>
 </html>
